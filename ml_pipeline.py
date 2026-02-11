@@ -12,21 +12,21 @@ y = np.array([2, 4, 6])
 # Train model
 model = LinearRegression()
 model.fit(X, y)
-print("✓ Model trained")
+print("Model trained")
 
 # Save model
 with open('model.pkl', 'wb') as f:
     pickle.dump(model, f)
-print("✓ Model saved")
+print("Model saved")
 
 # Validate model
 prediction = model.predict([[4]])[0]
-print(f"✓ Prediction: {prediction:.1f} (Expected: 8.0)")
+print(f"Prediction: {prediction:.1f} (Expected: 8.0)")
 
 # Validation check
 if abs(prediction - 8.0) < 0.1:
-    print("✓ VALIDATION PASSED")
+    print("VALIDATION PASSED")
     sys.exit(0)
 else:
-    print("✗ VALIDATION FAILED")
+    print("VALIDATION FAILED")
     sys.exit(1)
